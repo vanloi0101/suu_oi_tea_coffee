@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F1E9">
+  <meta name="description" content="SUU ƠI Tea & Coffee — quán cà phê nhỏ bên bờ sông tại 263 Trần Xuân Soạn, Quận 7, TP.HCM.">
+  <meta property="og:title" content="SUU ƠI Tea & Coffee — Ra sông ngồi chút">
+  <meta property="og:description" content="A little coffee spot by the river. Ghé SUU ƠI xem menu và tìm đường đến quán.">
+  <meta property="og:image" content="images/douong.jpg">
+  <meta property="og:type" content="website">
+  <title>SUU ƠI Tea &amp; Coffee — Ra sông ngồi chút</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="SUU ƠI Tea & Coffee, về đầu trang">
+        <img class="brand-logo" src="images/logongang.png" alt="" width="1024" height="341">
+      </a>
+      <nav class="primary-nav" aria-label="Điều hướng chính">
+        <a class="nav-link" href="#menu">Menu</a>
+        <a class="nav-link nav-link--wide" href="#space">Không gian</a>
+        <a class="nav-link nav-link--wide" href="#about">Về SUU ƠI</a>
+        <a class="nav-direction" href="#location">Chỉ đường</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy" data-reveal>
+        <p class="hero-address" data-store-address>263 Trần Xuân Soạn, Quận 7, TP.HCM</p>
+        <h1 class="hero-title" id="hero-title">SUU ƠI,<br><span>ra sông ngồi chút!</span></h1>
+        <p class="hero-description">Quán cà phê nhỏ bên bờ sông. Ghé gọi một ly, ngồi chậm lại một chút.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#menu">Khám phá menu</a>
+          <a class="button button-secondary" data-map-link href="https://www.google.com/maps/search/?api=1&amp;query=263%20Tr%E1%BA%A7n%20Xu%C3%A2n%20So%E1%BA%A1n%2C%20Qu%E1%BA%ADn%207%2C%20TP.HCM" target="_blank" rel="noopener noreferrer">Chỉ đường</a>
+        </div>
+        <p class="hero-tagline">A little coffee spot by the river.</p>
+      </div>
+      <figure class="hero-photo" data-reveal>
+        <img src="images/douong.jpg" alt="Không gian quán SUU ƠI bên bờ sông lúc chiều xuống" fetchpriority="high" width="720" height="1280">
+        <figcaption>Bên sông, khi trời ngả chiều</figcaption>
+      </figure>
+    </section>
+
+    <section class="menu-section section" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="menu-intro" data-reveal>
+          <div class="menu-intro-copy">
+            <h2 class="section-title" id="menu-title">Hôm nay uống gì?</h2>
+            <p>Cà phê, trà và một chút mát lành — chọn món bạn thích.</p>
+          </div>
+          <figure class="menu-photo">
+            <img src="images/quan.jpg" alt="Ly cà phê và trà trên bàn gỗ" loading="lazy" width="1024" height="1024">
+          </figure>
+        </div>
+
+        <div class="menu-filter-wrap">
+          <div class="menu-filters" id="menu-filters" role="group" aria-label="Lọc món theo danh mục"></div>
+        </div>
+        <div class="menu-grid" id="menu-grid" aria-live="polite" aria-busy="false"></div>
+        <p class="menu-empty" id="menu-empty" hidden>Danh mục này hiện chưa có món.</p>
+        <noscript><p class="noscript-note">Vui lòng bật JavaScript để xem thực đơn.</p></noscript>
+      </div>
+    </section>
+
+    <section class="space-section section" id="space" aria-labelledby="space-title">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <h2 class="section-title" id="space-title">Góc nào cũng chill</h2>
+          <p>Một góc nhỏ để ngồi lại bên dòng sông.</p>
+        </div>
+        <div class="space-gallery">
+          <figure class="gallery-item gallery-item--river" data-reveal>
+            <img src="images/douong.jpg" alt="Bàn ghế ngoài trời nhìn ra sông tại SUU ƠI" loading="lazy" width="720" height="1280">
+            <figcaption>Ngồi bên sông</figcaption>
+          </figure>
+          <figure class="gallery-item gallery-item--detail" data-reveal>
+            <img src="images/quan.jpg" alt="Hai ly đồ uống đặt trên bàn gỗ trong quán" loading="lazy" width="1024" height="1024">
+            <figcaption>Một chút cà phê, một chút trà</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section section" id="about" aria-labelledby="about-title">
+      <div class="container about-layout">
+        <div class="about-copy" data-reveal>
+          <h2 class="section-title" id="about-title">Về SUU ƠI</h2>
+          <p>SUU ƠI là quán cà phê nhỏ nằm bên bờ sông. Không cần diện, không cần hẹn trước cả tuần. Rảnh thì ghé, gọi một ly, ngồi ngó nước trôi.</p>
+          <p class="about-english">A little coffee spot by the river.</p>
+        </div>
+        <figure class="about-photo" data-reveal>
+          <img src="images/quan.jpg" alt="Cà phê và trà được đặt trên bàn gỗ" loading="lazy" width="1024" height="1024">
+          <figcaption>SUU ƠI Tea &amp; Coffee</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="location-section section" id="location" aria-labelledby="location-title">
+      <div class="container location-layout">
+        <div class="location-copy" data-reveal>
+          <h2 class="section-title" id="location-title">Ghé quán nha</h2>
+          <p class="location-address" data-store-address>263 Trần Xuân Soạn, Quận 7, TP.HCM</p>
+          <div class="location-actions">
+            <a class="button button-primary" data-map-link href="https://www.google.com/maps/search/?api=1&amp;query=263%20Tr%E1%BA%A7n%20Xu%C3%A2n%20So%E1%BA%A1n%2C%20Qu%E1%BA%ADn%207%2C%20TP.HCM" target="_blank" rel="noopener noreferrer">Mở Google Maps</a>
+            <button class="button button-secondary" id="btn-copy-address" type="button">Sao chép địa chỉ</button>
+          </div>
+          <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+        <div class="map-frame" id="map-container" data-reveal>
+          <div class="map-placeholder">
+            <span class="map-label">263 Trần Xuân Soạn · Quận 7</span>
+            <button class="button button-map" id="btn-load-map" type="button">Xem bản đồ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div>
+        <a class="brand" href="#top" aria-label="SUU ƠI Tea & Coffee, về đầu trang">
+          <img class="brand-logo" src="images/logongang-light.png" alt="" width="1024" height="341">
+        </a>
+        <p class="footer-tagline">A little coffee spot by the river.</p>
+      </div>
+      <div class="footer-details">
+        <p data-store-address>263 Trần Xuân Soạn, Quận 7, TP.HCM</p>
+        <nav class="footer-social" id="footer-social" aria-label="Mạng xã hội" hidden></nav>
+      </div>
+      <p class="copyright">© <span id="copyright-year">2026</span> SUU ƠI Tea &amp; Coffee</p>
+    </div>
+  </footer>
+
+  <nav class="bottom-bar" id="bottom-bar" aria-label="Điều hướng nhanh">
+    <a class="bottom-bar-link" href="#menu">Khám phá menu</a>
+    <a class="bottom-bar-link bottom-bar-link--primary" href="#location">Chỉ đường</a>
+  </nav>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
