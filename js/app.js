@@ -73,13 +73,14 @@ function renderMenuItems(categoryId) {
 
 function createMenuCard(item, imageCounts) {
   const card = document.createElement("article");
-  card.className = `menu-card${item.status === "sold_out" ? " is-sold-out" : ""}`;
+  const hasUniqueImage = Boolean(item.image && imageCounts.get(item.image) === 1);
+  card.className = `menu-card${item.status === "sold_out" ? " is-sold-out" : ""}${hasUniqueImage ? "" : " menu-card--text"}`;
 
   const media = document.createElement("div");
   media.className = "menu-card-media";
   media.setAttribute("aria-hidden", "true");
 
-  if (item.image && imageCounts.get(item.image) === 1) {
+  if (hasUniqueImage) {
     const image = document.createElement("img");
     image.src = item.image;
     image.alt = "";
@@ -161,7 +162,10 @@ function setupMenuFilterEvents() {
       chip.classList.toggle("active", selected);
       chip.setAttribute("aria-pressed", String(selected));
     });
-    renderMenuItems(button.dataset.category);
+    const update = () => renderMenuItems(button.dataset.category);
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !prefersReducedMotion) document.startViewTransition(update);
+    else update();
   });
 }
 
