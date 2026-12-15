@@ -59,28 +59,21 @@ function renderMenuItems(categoryId) {
       const orderDifference = (categoryOrder.get(a.categoryId) || 0) - (categoryOrder.get(b.categoryId) || 0);
       return orderDifference || (a.sortOrder || 0) - (b.sortOrder || 0);
     });
-  const imageCounts = new Map();
-
-  SUUOI_DATA.menuItems.forEach((item) => {
-    if (item.image) imageCounts.set(item.image, (imageCounts.get(item.image) || 0) + 1);
-  });
-
-  const cards = items.map((item) => createMenuCard(item, imageCounts));
+  const cards = items.map(createMenuCard);
   menuGrid.replaceChildren(...cards);
   emptyState.hidden = items.length > 0;
   menuGrid.setAttribute("aria-busy", "false");
 }
 
-function createMenuCard(item, imageCounts) {
+function createMenuCard(item) {
   const card = document.createElement("article");
-  const hasUniqueImage = Boolean(item.image && imageCounts.get(item.image) === 1);
-  card.className = `menu-card${item.status === "sold_out" ? " is-sold-out" : ""}${hasUniqueImage ? "" : " menu-card--text"}`;
+  card.className = `menu-card${item.status === "sold_out" ? " is-sold-out" : ""}${item.image ? "" : " menu-card--text"}`;
 
   const media = document.createElement("div");
   media.className = "menu-card-media";
   media.setAttribute("aria-hidden", "true");
 
-  if (hasUniqueImage) {
+  if (item.image) {
     const image = document.createElement("img");
     image.src = item.image;
     image.alt = "";
@@ -112,17 +105,24 @@ function createMenuCard(item, imageCounts) {
   title.className = "menu-card-name";
   title.textContent = item.name;
 
-  const description = document.createElement("p");
-  description.className = "menu-card-description";
-  description.textContent = item.description || "";
-
   const footer = document.createElement("div");
   footer.className = "menu-card-footer";
 
-  if (item.price !== null && item.price !== undefined) {
+  if (Array.isArray(item.prices) && item.prices.length) {
+    const prices = document.createElement("div");
+    prices.className = "menu-card-prices";
+    item.prices.forEach((itemPrice) => {
+      const price = document.createElement("span");
+      price.className = "menu-card-price";
+      price.textContent = `${itemPrice.size} ${itemPrice.amount.toLocaleString("vi-VN")}đ`;
+      prices.append(price);
+    });
+    footer.append(prices);
+  } else if (item.price !== null && item.price !== undefined) {
     const price = document.createElement("p");
     price.className = "menu-card-price";
-    price.textContent = `${item.price.toLocaleString("vi-VN")}đ`;
+    const unit = item.priceUnit ? ` ${item.priceUnit}` : "";
+    price.textContent = `${item.price.toLocaleString("vi-VN")}đ${unit}`;
     footer.append(price);
   }
 
@@ -144,7 +144,14 @@ function createMenuCard(item, imageCounts) {
     footer.append(tags);
   }
 
-  content.append(category, title, description, footer);
+  content.append(category, title);
+  if (item.description) {
+    const description = document.createElement("p");
+    description.className = "menu-card-description";
+    description.textContent = item.description;
+    content.append(description);
+  }
+  content.append(footer);
   card.append(media, content);
   return card;
 }

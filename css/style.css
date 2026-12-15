@@ -352,6 +352,10 @@ h3 {
   font-size: 15px;
 }
 
+.menu-pdf-link {
+  margin-top: 18px;
+}
+
 .menu-photo {
   height: 216px;
   overflow: hidden;
@@ -532,7 +536,7 @@ h3 {
 
 .menu-card-content {
   display: flex;
-  min-height: 174px;
+  min-height: 144px;
   flex-direction: column;
   align-items: flex-start;
   padding: 19px 20px 20px;
@@ -587,11 +591,26 @@ h3 {
   padding-top: 17px;
 }
 
+.menu-card-prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .menu-card-price {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  padding: 4px 9px;
   color: var(--coffee);
-  font-size: 15px;
-  font-weight: 700;
+  background: rgba(169, 135, 107, 0.1);
+  border: 1px solid rgba(169, 135, 107, 0.22);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .badge-sold-out {
@@ -1092,6 +1111,11 @@ h3 {
     font-size: 13px;
   }
 
+  .menu-pdf-link {
+    min-height: 44px;
+    margin-top: 14px;
+  }
+
   .menu-photo {
     height: min(48vw, 210px);
     border-radius: 16px;
@@ -1144,7 +1168,7 @@ h3 {
   }
 
   .menu-card-content {
-    min-height: 160px;
+    min-height: 136px;
     padding: 15px 14px 14px;
   }
 
@@ -1169,7 +1193,9 @@ h3 {
   }
 
   .menu-card-price {
-    font-size: 14px;
+    min-height: 27px;
+    padding-inline: 8px;
+    font-size: 11px;
   }
 
   .menu-card-tags {
