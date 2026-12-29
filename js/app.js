@@ -9,6 +9,7 @@ function initApp() {
   setupLazyMap();
   setupStoreDetails();
   setupSocialLinks();
+  setupLightbox();
   setupRevealMotion();
   setCopyrightYear();
 }
@@ -20,6 +21,16 @@ function getStoreInfo() {
 function getCategoryName(categoryId) {
   const category = SUUOI_DATA.categories.find((item) => item.id === categoryId);
   return category ? category.name : "";
+}
+
+function getSocialIconSvg(id) {
+  if (id === "tiktok") {
+    return '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.75a8.18 8.18 0 0 0 4.76 1.52V6.84a4.84 4.84 0 0 1-1-.15z"/></svg>';
+  }
+  if (id === "facebook") {
+    return '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>';
+  }
+  return "";
 }
 
 function renderMenuFilters() {
@@ -70,18 +81,19 @@ function createMenuCard(item) {
   card.className = `menu-card${item.status === "sold_out" ? " is-sold-out" : ""}${item.image ? "" : " menu-card--text"}`;
 
   const media = document.createElement("div");
-  media.className = "menu-card-media";
-  media.setAttribute("aria-hidden", "true");
+  media.className = `menu-card-media menu-card-media--${item.categoryId}`;
 
   if (item.image) {
     const image = document.createElement("img");
     image.src = item.image;
-    image.alt = "";
+    image.alt = `${item.name} tại SUU ƠI Tea & Coffee Quận 7`;
     image.loading = "lazy";
-    image.width = 640;
+    image.decoding = "async";
+    image.width = 520;
     image.height = 640;
     media.append(image);
   } else {
+    media.setAttribute("aria-hidden", "true");
     const artwork = document.createElement("div");
     artwork.className = `menu-art menu-art--${item.categoryId}`;
     const artworkCategory = document.createElement("span");
@@ -183,8 +195,17 @@ function setupStoreDetails() {
   document.querySelectorAll("[data-store-address]").forEach((element) => {
     element.textContent = store.address;
   });
+  document.querySelectorAll("[data-store-hours]").forEach((element) => {
+    element.textContent = store.hours;
+  });
+  document.querySelectorAll("[data-store-phone]").forEach((element) => {
+    element.textContent = store.phoneDisplay;
+  });
+  document.querySelectorAll("[data-phone-link]").forEach((link) => {
+    link.href = store.phoneHref;
+  });
   document.querySelectorAll("[data-map-link]").forEach((link) => {
-    link.href = getDirectionsUrl(store.address);
+    link.href = getDirectionsUrl(store.mapQuery || store.address);
   });
   const copyButton = document.getElementById("btn-copy-address");
   if (copyButton) copyButton.dataset.address = store.address;
@@ -207,9 +228,9 @@ function setupScrollEvents() {
     header.classList.toggle("scrolled", window.scrollY > 12);
 
     const isMobile = window.matchMedia("(max-width: 767px)").matches;
-    const passedHero = hero.getBoundingClientRect().bottom <= header.offsetHeight;
-    const beforeLocation = location.getBoundingClientRect().top > window.innerHeight * 0.45;
-    bottomBar.classList.toggle("visible", isMobile && passedHero && beforeLocation);
+    const passedHero = hero.getBoundingClientRect().bottom <= header.offsetHeight + 80;
+    const beforeFooter = location.getBoundingClientRect().top > window.innerHeight * 0.65;
+    bottomBar.classList.toggle("visible", isMobile && passedHero && beforeFooter);
   };
 
   const scheduleUpdate = () => {
@@ -233,14 +254,24 @@ function setupCopyAddress() {
     if (!address) return;
 
     try {
-      if (!navigator.clipboard || !navigator.clipboard.writeText) {
-        throw new Error("Clipboard API is not available in this browser context.");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(address);
+        feedback.textContent = "Đã sao chép địa chỉ quán.";
+        return;
       }
-      await navigator.clipboard.writeText(address);
-      feedback.textContent = "Đã sao chép địa chỉ.";
-    } catch (error) {
-      console.error("Could not copy the store address.", error);
-      feedback.textContent = `Không sao chép được. Bạn có thể sao chép địa chỉ này: ${address}`;
+      throw new Error("Clipboard API unavailable");
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = address;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.append(textarea);
+      textarea.select();
+      const ok = document.execCommand("copy");
+      textarea.remove();
+      feedback.textContent = ok
+        ? "Đã sao chép địa chỉ quán."
+        : `Bạn có thể sao chép địa chỉ này: ${address}`;
     }
   });
 }
@@ -254,7 +285,7 @@ function setupLazyMap() {
   button.addEventListener("click", () => {
     const map = document.createElement("iframe");
     map.title = `Bản đồ chỉ đường đến SUU ƠI Tea & Coffee, ${store.address}`;
-    map.src = `https://www.google.com/maps?q=${encodeURIComponent(store.address)}&output=embed`;
+    map.src = `https://www.google.com/maps?q=${encodeURIComponent(store.mapQuery || store.address)}&output=embed`;
     map.loading = "lazy";
     map.referrerPolicy = "no-referrer-when-downgrade";
     map.allowFullscreen = true;
@@ -263,20 +294,72 @@ function setupLazyMap() {
 }
 
 function setupSocialLinks() {
-  const container = document.getElementById("footer-social");
   const links = getStoreInfo() && getStoreInfo().socialLinks;
-  if (!container || !Array.isArray(links) || links.length === 0) return;
+  if (!Array.isArray(links) || links.length === 0) return;
 
-  links.forEach((social) => {
-    if (!social.url) return;
-    const link = document.createElement("a");
-    link.href = social.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = social.name;
-    container.append(link);
+  const validLinks = links.filter((social) => Boolean(social.url));
+  if (!validLinks.length) return;
+
+  const heroSocial = document.getElementById("hero-social");
+  if (heroSocial) {
+    heroSocial.replaceChildren(...validLinks.map((social) => {
+      const a = document.createElement("a");
+      a.className = `social-pill social-pill--${social.id || "default"}`;
+      a.href = social.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.innerHTML = `${getSocialIconSvg(social.id)}<span>${social.name}${social.handle ? ` · ${social.handle}` : ""}</span>`;
+      return a;
+    }));
+  }
+
+  const locSocial = document.getElementById("location-social");
+  if (locSocial) {
+    locSocial.replaceChildren(...validLinks.map((social) => {
+      const a = document.createElement("a");
+      a.className = `social-pill social-pill--${social.id || "default"}`;
+      a.href = social.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.innerHTML = `${getSocialIconSvg(social.id)}<span>${social.name}${social.handle ? ` ${social.handle}` : ""}</span>`;
+      return a;
+    }));
+  }
+
+  const footerSocial = document.getElementById("footer-social");
+  if (footerSocial) {
+    footerSocial.replaceChildren(...validLinks.map((social) => {
+      const a = document.createElement("a");
+      a.href = social.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = social.handle ? `${social.name} (${social.handle})` : social.name;
+      return a;
+    }));
+    footerSocial.hidden = false;
+  }
+}
+
+function setupLightbox() {
+  const dialog = document.getElementById("lightbox");
+  const img = document.getElementById("lightbox-img");
+  const caption = document.getElementById("lightbox-caption");
+  const closeBtn = document.getElementById("lightbox-close");
+  if (!dialog || !img || !caption || !closeBtn) return;
+
+  document.querySelectorAll("[data-lightbox-src]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      img.src = trigger.dataset.lightboxSrc;
+      img.alt = trigger.dataset.lightboxCaption || "";
+      caption.textContent = trigger.dataset.lightboxCaption || "";
+      if (typeof dialog.showModal === "function") dialog.showModal();
+    });
   });
-  container.hidden = container.children.length === 0;
+
+  closeBtn.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
 }
 
 function setupRevealMotion() {
@@ -293,7 +376,7 @@ function setupRevealMotion() {
       entry.target.classList.add("is-visible");
       currentObserver.unobserve(entry.target);
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -4% 0px" });
+  }, { threshold: 0.1, rootMargin: "0px 0px -4% 0px" });
 
   elements.forEach((element) => observer.observe(element));
 }

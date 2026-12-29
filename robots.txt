@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vanloi0101.github.io/suu_oi_tea_coffee/sitemap.xml
