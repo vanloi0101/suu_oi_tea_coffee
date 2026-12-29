@@ -212,7 +212,7 @@ function setupStoreDetails() {
 }
 
 function getDirectionsUrl(address) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+  return `https://maps.app.goo.gl/vBiK6cQrGvXb8bgN9
 }
 
 function setupScrollEvents() {
@@ -285,7 +285,7 @@ function setupLazyMap() {
   button.addEventListener("click", () => {
     const map = document.createElement("iframe");
     map.title = `Bản đồ chỉ đường đến SUU ƠI Tea & Coffee, ${store.address}`;
-    map.src = `https://www.google.com/maps?q=${encodeURIComponent(store.mapQuery || store.address)}&output=embed`;
+    map.src = `https://maps.app.goo.gl/vBiK6cQrGvXb8bgN9 || store.address)}&output=embed`;
     map.loading = "lazy";
     map.referrerPolicy = "no-referrer-when-downgrade";
     map.allowFullscreen = true;
